@@ -34,13 +34,16 @@ export function FloatingActionButton({ onPress, style }: FabProps) {
 
 const styles = StyleSheet.create({
   fab: {
-    position: 'absolute',
+    /* position: 'absolute',
     zIndex: 1,
     top: 50,
-    right: 15,
+    right: 15, */
     width: 56,
     height: 56,
     borderRadius: 28,
+    alignSelf: 'flex-end',
+    marginRight: 5,
+    marginTop: 10,
     justifyContent: 'center',
     alignItems: 'center',
     // Android shadow

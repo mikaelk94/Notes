@@ -47,13 +47,13 @@ export default function App() {
         >
           <StatusBar style={localScheme === 'light' ? 'dark' : 'light'} />
           <NavigationBar style={localScheme === 'light' ? 'dark' : 'light'} />
+          <FloatingActionButton
+            onPress={() =>
+              setLocalScheme(localScheme === 'light' ? 'dark' : 'light')
+            }
+          />
           <NotesScreen />
         </KeyboardAvoidingView>
-        <FloatingActionButton
-          onPress={() =>
-            setLocalScheme(localScheme === 'light' ? 'dark' : 'light')
-          }
-        />
       </SafeAreaView>
     </ThemeContext.Provider>
   )
@@ -62,7 +62,6 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     padding: 3,
-    paddingTop: 60,
     borderColor: 'red',
     backgroundColor: '#fff',
     alignItems: 'center',

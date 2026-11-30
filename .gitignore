@@ -44,3 +44,5 @@ google-services.json
 distribute.txt
 /plugins
 /.vscode
+/keystores
+credentials.json
