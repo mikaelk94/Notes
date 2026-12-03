@@ -115,7 +115,12 @@ export default function NotesScreen() {
                 justifyContent: 'center',
               }}
             >
-              <View style={{ width: 50 }}>
+              <View
+                style={{
+                  flex: 1,
+                  flexDirection: 'row',
+                }}
+              >
                 {isPositioning && (
                   <>
                     <MaterialCommunityIcons
@@ -147,7 +152,7 @@ export default function NotesScreen() {
                   color={borderColor}
                 />
               </View>
-              <View style={{ width: 50 }}></View>
+              <View style={{ flex: 1, flexDirection: 'row' }} />
             </Pressable>
           ) : null}
           <View
