@@ -115,22 +115,26 @@ export default function NotesScreen() {
                 justifyContent: 'center',
               }}
             >
-              {isPositioning && (
-                <>
-                  <MaterialCommunityIcons
-                    name={
-                      justifyContentRef.current === 'flex-start'
-                        ? 'arrow-down'
-                        : justifyContentRef.current === 'flex-end'
-                          ? 'arrow-up'
-                          : 'swap-vertical'
-                    }
-                    size={32}
-                    color={borderColor}
-                    style={{ alignSelf: 'center' }}
-                  />
-                </>
-              )}
+              <View style={{ width: 50 }}>
+                {isPositioning && (
+                  <>
+                    <MaterialCommunityIcons
+                      name={
+                        justifyContentRef.current === 'flex-start'
+                          ? 'arrow-down-thin'
+                          : justifyContentRef.current === 'flex-end'
+                            ? 'arrow-up-thin'
+                            : 'swap-vertical'
+                      }
+                      size={32}
+                      color={borderColor}
+                      style={{
+                        alignSelf: 'center',
+                      }}
+                    />
+                  </>
+                )}
+              </View>
               <View
                 style={{
                   flex: 1,
@@ -143,22 +147,7 @@ export default function NotesScreen() {
                   color={borderColor}
                 />
               </View>
-              {isPositioning && (
-                <>
-                  <MaterialCommunityIcons
-                    name={
-                      justifyContentRef.current === 'flex-start'
-                        ? 'arrow-down'
-                        : justifyContentRef.current === 'flex-end'
-                          ? 'arrow-up'
-                          : 'swap-vertical'
-                    }
-                    size={32}
-                    color={borderColor}
-                    style={{ alignSelf: 'center' }}
-                  />
-                </>
-              )}
+              <View style={{ width: 50 }}></View>
             </Pressable>
           ) : null}
           <View
