@@ -34,15 +34,20 @@ export default function Note({
       onTouchEnd={onTouchEnd}
       delayLongPress={300}
     >
+      <Text
+        style={[
+          styles.paragraph,
+          { color: textColor, fontSize: 18, flex: 1, paddingLeft: 10 },
+        ]}
+      >
+        {title}
+      </Text>
       <Checkbox
         color={borderColor}
         style={styles.checkbox}
         value={isChecked}
         onValueChange={setChecked}
       />
-      <Text style={[styles.paragraph, { color: textColor, fontSize: 18 }]}>
-        {title}
-      </Text>
     </Pressable>
   )
 }
