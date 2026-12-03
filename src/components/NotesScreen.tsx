@@ -9,16 +9,16 @@ import {
   TextInput,
   View,
 } from 'react-native'
-import { clearData, getData, storeData } from '../storage'
 import NotesList from './NotesList'
-import { ThemeContext } from '../../App'
+import { ThemeContext } from '../ThemeContext'
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons'
+import { addNote, clearNotes } from '../notesSlice'
+import { useAppDispatch, useAppSelector } from '../store'
 
 const justifyContentOptions = ['flex-start', 'center', 'flex-end'] as const
 
 export default function NotesScreen() {
   const [text, onChangeText] = useState('')
-  const [listOfNotes, setListOfNotes] = useState<string[]>([])
   const [justifyContent, setJustifyContent] =
     useState<(typeof justifyContentOptions)[number]>('center')
   const [isPositioning, setIsPositioning] = useState(false)
@@ -27,15 +27,6 @@ export default function NotesScreen() {
   const containerHeightRef = useRef(0)
   const dragStartIndexRef = useRef(0)
   const dragStartDyRef = useRef(0)
-
-  useEffect(() => {
-    getData().then((data) => {
-      if (data) {
-        console.log('Retrieved data from AsyncStorage:', data)
-        setListOfNotes(data)
-      }
-    })
-  }, [])
 
   const { borderColor, textColor, buttonBg } = useContext(ThemeContext)
 
@@ -88,11 +79,9 @@ export default function NotesScreen() {
     setIsPositioning(false)
   }
 
-  const [selectedIndexes, setSelectedIndexes] = useState<number[]>([])
+  const dispatch = useAppDispatch()
 
-  useEffect(() => {
-    console.log('Selected indexes changed: ', selectedIndexes)
-  }, [selectedIndexes])
+  const { notesArray } = useAppSelector((state) => state.notes)
 
   return (
     <>
@@ -110,7 +99,7 @@ export default function NotesScreen() {
         }}
       >
         <View>
-          {listOfNotes.length ? (
+          {notesArray.length ? (
             <Pressable
               onLongPress={onLongPress}
               onTouchEnd={onTouchEnd}
@@ -165,7 +154,7 @@ export default function NotesScreen() {
               marginBottom: justifyContentRef.current === 'center' ? 40 : 0,
             }}
           >
-            <NotesList listOfNotes={listOfNotes} />
+            <NotesList />
           </View>
         </View>
       </View>
@@ -191,8 +180,8 @@ export default function NotesScreen() {
             },
           ]}
           onPress={() => {
-            if (!listOfNotes.length) return
-            console.log('selected indexes: ', selectedIndexes)
+            if (!notesArray.length) return
+
             Alert.alert(
               'Clear notes?',
               '',
@@ -204,10 +193,7 @@ export default function NotesScreen() {
                 {
                   text: 'Yes',
                   style: 'default',
-                  onPress: () =>
-                    clearData().then(() => {
-                      setListOfNotes([])
-                    }),
+                  onPress: () => dispatch(clearNotes()),
                 },
               ],
               {
@@ -241,10 +227,8 @@ export default function NotesScreen() {
           value={text}
           onSubmitEditing={({ nativeEvent: { text, eventCount, target } }) => {
             if (!text.trim()) return // Prevent adding empty notes
-            console.log('Submitted:', text)
             onChangeText('') // Clear the input after submission
-            setListOfNotes([...listOfNotes, text])
-            storeData([...listOfNotes, text]) // Store the updated list in AsyncStorage
+            dispatch(addNote(text))
           }}
         />
       </View>

@@ -6,18 +6,13 @@ import {
   useColorScheme,
 } from 'react-native'
 import NotesScreen from './src/components/NotesScreen'
-import { createContext, useState } from 'react'
+import { useState } from 'react'
 import { NavigationBar } from 'expo-navigation-bar'
 import { FloatingActionButton } from './src/components/FAB'
 import { SafeAreaView } from 'react-native-safe-area-context'
-
-export const ThemeContext = createContext({
-  theme: 'dark',
-  themeContainerBg: '#27374D',
-  buttonBg: '#526D82',
-  borderColor: '#3b3b3b',
-  textColor: '#ffffff',
-})
+import { Provider } from 'react-redux'
+import { store } from './src/store'
+import { ThemeContext } from './src/ThemeContext'
 
 export default function App() {
   const colorScheme = useColorScheme()
@@ -31,31 +26,33 @@ export default function App() {
   console.log('Current color scheme:', localScheme) // Log the current color scheme
 
   return (
-    <ThemeContext.Provider
-      value={{
-        theme: localScheme,
-        themeContainerBg: themeContainerBg,
-        buttonBg: buttonBg,
-        borderColor: borderColor,
-        textColor: textColor,
-      }}
-    >
-      <SafeAreaView style={{ flex: 1, backgroundColor: themeContainerBg }}>
-        <KeyboardAvoidingView
-          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-          style={[styles.container, { backgroundColor: themeContainerBg }]}
-        >
-          <StatusBar style={localScheme === 'light' ? 'dark' : 'light'} />
-          <NavigationBar style={localScheme === 'light' ? 'dark' : 'light'} />
-          <FloatingActionButton
-            onPress={() =>
-              setLocalScheme(localScheme === 'light' ? 'dark' : 'light')
-            }
-          />
-          <NotesScreen />
-        </KeyboardAvoidingView>
-      </SafeAreaView>
-    </ThemeContext.Provider>
+    <Provider store={store}>
+      <ThemeContext.Provider
+        value={{
+          theme: localScheme,
+          themeContainerBg: themeContainerBg,
+          buttonBg: buttonBg,
+          borderColor: borderColor,
+          textColor: textColor,
+        }}
+      >
+        <SafeAreaView style={{ flex: 1, backgroundColor: themeContainerBg }}>
+          <KeyboardAvoidingView
+            behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+            style={[styles.container, { backgroundColor: themeContainerBg }]}
+          >
+            <StatusBar style={localScheme === 'light' ? 'dark' : 'light'} />
+            <NavigationBar style={localScheme === 'light' ? 'dark' : 'light'} />
+            <FloatingActionButton
+              onPress={() =>
+                setLocalScheme(localScheme === 'light' ? 'dark' : 'light')
+              }
+            />
+            <NotesScreen />
+          </KeyboardAvoidingView>
+        </SafeAreaView>
+      </ThemeContext.Provider>
+    </Provider>
   )
 }
 

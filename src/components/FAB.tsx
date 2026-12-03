@@ -1,7 +1,7 @@
 import React, { useContext } from 'react'
 import { Pressable, StyleSheet, ViewStyle } from 'react-native'
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons'
-import { ThemeContext } from '../../App'
+import { ThemeContext } from '../ThemeContext'
 
 interface FabProps {
   onPress: () => void

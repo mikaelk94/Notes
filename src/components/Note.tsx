@@ -1,27 +1,26 @@
 import { Checkbox } from 'expo-checkbox'
-import { useContext, useState } from 'react'
+import { useContext } from 'react'
 import { Pressable, StyleSheet, Text } from 'react-native'
-import { ThemeContext } from '../../App'
+import { ThemeContext } from '../ThemeContext'
+import { useAppDispatch } from '../store'
+import { checkNote } from '../notesSlice'
 
 export default function Note({
-  index,
+  id,
   title,
   onLongPress,
   onTouchEnd,
-  selections,
+  isChecked,
 }: {
-  index: number
+  id: string
   title: string
   onLongPress?: () => void
   onTouchEnd?: () => void
-  selections?: {
-    selectedIndexes: number[]
-    setSelectedIndexes: (indexes: number[]) => void
-  }
+  isChecked?: boolean
 }) {
-  const [isChecked, setChecked] = useState(false)
-
   const { buttonBg, borderColor, textColor } = useContext(ThemeContext)
+
+  const dispatch = useAppDispatch()
 
   return (
     <Pressable
@@ -37,13 +36,7 @@ export default function Note({
         },
       ]}
       onPress={() => {
-        //console.log('index: ' + index)
-        selections?.setSelectedIndexes(
-          selections.selectedIndexes.includes(index)
-            ? selections.selectedIndexes.filter((i) => i !== index)
-            : [...selections.selectedIndexes, index],
-        )
-        setChecked(!isChecked)
+        dispatch(checkNote(id))
       }}
       onLongPress={onLongPress}
       onTouchEnd={onTouchEnd}
@@ -61,7 +54,7 @@ export default function Note({
         color={borderColor}
         style={styles.checkbox}
         value={isChecked}
-        onValueChange={setChecked}
+        onValueChange={() => dispatch(checkNote(id))}
       />
     </Pressable>
   )

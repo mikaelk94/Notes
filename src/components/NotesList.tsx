@@ -1,16 +1,19 @@
 import { FlatList } from 'react-native'
 import Note from './Note'
+import { useAppSelector } from '../store'
+import { useEffect } from 'react'
 
 export default function NotesList(props: {
-  listOfNotes: string[]
   onLongPress?: () => void
   onTouchEnd?: () => void
-  selections?: {
-    selectedIndexes: number[]
-    setSelectedIndexes: (indexes: number[]) => void
-  }
 }) {
-  const { listOfNotes, onLongPress, onTouchEnd, selections } = props
+  const { onLongPress, onTouchEnd } = props
+
+  const { notesArray } = useAppSelector((state) => state.notes)
+
+  useEffect(() => {
+    console.log('Notes state changed: ', JSON.stringify(notesArray, null, 2))
+  }, [notesArray])
 
   return (
     <FlatList
@@ -21,14 +24,14 @@ export default function NotesList(props: {
         gap: 8,
         marginBottom: 12,
       }}
-      data={listOfNotes}
+      data={notesArray?.map((note) => note)}
       renderItem={({ item, index }) => (
         <Note
-          index={index}
-          title={item}
+          id={item.id}
+          title={item.content}
+          isChecked={item.isChecked}
           onLongPress={onLongPress}
           onTouchEnd={onTouchEnd}
-          selections={selections}
         />
       )}
       keyExtractor={(item, index) => index.toString()}
