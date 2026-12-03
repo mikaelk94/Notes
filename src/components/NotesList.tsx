@@ -5,8 +5,12 @@ export default function NotesList(props: {
   listOfNotes: string[]
   onLongPress?: () => void
   onTouchEnd?: () => void
+  selections?: {
+    selectedIndexes: number[]
+    setSelectedIndexes: (indexes: number[]) => void
+  }
 }) {
-  const { listOfNotes, onLongPress, onTouchEnd } = props
+  const { listOfNotes, onLongPress, onTouchEnd, selections } = props
 
   return (
     <FlatList
@@ -14,10 +18,18 @@ export default function NotesList(props: {
         margin: 2,
         flexGrow: 1,
         justifyContent: 'center',
+        gap: 8,
+        marginBottom: 12,
       }}
       data={listOfNotes}
-      renderItem={({ item }) => (
-        <Note title={item} onLongPress={onLongPress} onTouchEnd={onTouchEnd} />
+      renderItem={({ item, index }) => (
+        <Note
+          index={index}
+          title={item}
+          onLongPress={onLongPress}
+          onTouchEnd={onTouchEnd}
+          selections={selections}
+        />
       )}
       keyExtractor={(item, index) => index.toString()}
     />

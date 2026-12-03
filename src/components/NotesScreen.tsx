@@ -37,8 +37,7 @@ export default function NotesScreen() {
     })
   }, [])
 
-  const { borderColor, textColor, themeContainerBg, buttonBg } =
-    useContext(ThemeContext)
+  const { borderColor, textColor, buttonBg } = useContext(ThemeContext)
 
   // eslint-disable-next-line react-hooks/preserve-manual-memoization
   const panResponder = useMemo(
@@ -88,6 +87,12 @@ export default function NotesScreen() {
     positioningEnabledRef.current = false
     setIsPositioning(false)
   }
+
+  const [selectedIndexes, setSelectedIndexes] = useState<number[]>([])
+
+  useEffect(() => {
+    console.log('Selected indexes changed: ', selectedIndexes)
+  }, [selectedIndexes])
 
   return (
     <>
@@ -186,7 +191,8 @@ export default function NotesScreen() {
             },
           ]}
           onPress={() => {
-            console.log('trash pressed')
+            if (!listOfNotes.length) return
+            console.log('selected indexes: ', selectedIndexes)
             Alert.alert(
               'Clear notes?',
               '',

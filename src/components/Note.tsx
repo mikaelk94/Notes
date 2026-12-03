@@ -4,13 +4,20 @@ import { Pressable, StyleSheet, Text } from 'react-native'
 import { ThemeContext } from '../../App'
 
 export default function Note({
+  index,
   title,
   onLongPress,
   onTouchEnd,
+  selections,
 }: {
+  index: number
   title: string
   onLongPress?: () => void
   onTouchEnd?: () => void
+  selections?: {
+    selectedIndexes: number[]
+    setSelectedIndexes: (indexes: number[]) => void
+  }
 }) {
   const [isChecked, setChecked] = useState(false)
 
@@ -29,7 +36,15 @@ export default function Note({
           backgroundColor: buttonBg,
         },
       ]}
-      onPress={() => setChecked(!isChecked)}
+      onPress={() => {
+        //console.log('index: ' + index)
+        selections?.setSelectedIndexes(
+          selections.selectedIndexes.includes(index)
+            ? selections.selectedIndexes.filter((i) => i !== index)
+            : [...selections.selectedIndexes, index],
+        )
+        setChecked(!isChecked)
+      }}
       onLongPress={onLongPress}
       onTouchEnd={onTouchEnd}
       delayLongPress={300}
@@ -56,7 +71,6 @@ const styles = StyleSheet.create({
   section: {
     flex: 1,
     padding: 2,
-    marginBottom: 4,
     borderWidth: 1,
     borderRadius: 2,
     flexDirection: 'row',
