@@ -1,22 +1,16 @@
 import { Checkbox } from 'expo-checkbox'
 import { useContext } from 'react'
 import { Pressable, StyleSheet, Text } from 'react-native'
-import { ThemeContext } from '../ThemeContext'
-import { useAppDispatch } from '../store'
-import { checkNote } from '../notesSlice'
+import { ThemeContext } from '../../ThemeContext'
+import { useAppDispatch } from '../../store'
+import { checkNote } from './notesSlice'
 
-export default function Note({
-  id,
-  title,
-  onLongPress,
-  onTouchEnd,
-  isChecked,
-}: {
+export default function Note(props: {
   id: string
   title: string
   onLongPress?: () => void
   onTouchEnd?: () => void
-  isChecked?: boolean
+  isChecked: boolean
 }) {
   const { buttonBg, borderColor, textColor } = useContext(ThemeContext)
 
@@ -29,17 +23,17 @@ export default function Note({
           backgroundColor: pressed ? 'rgb(210, 230, 255)' : 'white',
         },
         styles.section,
-        isChecked && styles.checked,
+        props.isChecked && styles.checked,
         {
           borderColor: borderColor,
           backgroundColor: buttonBg,
         },
       ]}
       onPress={() => {
-        dispatch(checkNote(id))
+        dispatch(checkNote(props.id))
       }}
-      onLongPress={onLongPress}
-      onTouchEnd={onTouchEnd}
+      onLongPress={props.onLongPress}
+      onTouchEnd={props.onTouchEnd}
       delayLongPress={300}
     >
       <Text
@@ -48,13 +42,13 @@ export default function Note({
           { color: textColor, fontSize: 18, flex: 1, paddingLeft: 10 },
         ]}
       >
-        {title}
+        {props.title}
       </Text>
       <Checkbox
         color={borderColor}
         style={styles.checkbox}
-        value={isChecked}
-        onValueChange={() => dispatch(checkNote(id))}
+        value={props.isChecked}
+        onValueChange={() => dispatch(checkNote(props.id))}
       />
     </Pressable>
   )

@@ -1,0 +1,92 @@
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons'
+import { Alert, Keyboard, Pressable, TextInput, View } from 'react-native'
+import { useAppDispatch, useAppSelector } from '../../store'
+import { useContext, useState } from 'react'
+import { ThemeContext } from '../../ThemeContext'
+import { addNote, clearNotes } from './notesSlice'
+
+export default function BottomBar() {
+  const { borderColor, textColor, buttonBg } = useContext(ThemeContext)
+
+  const [text, onChangeText] = useState('')
+
+  const dispatch = useAppDispatch()
+
+  const { notesArray } = useAppSelector((state) => state.notes)
+
+  return (
+    <View
+      style={{
+        margin: 4,
+        flexDirection: 'row',
+        width: '98%',
+        gap: 8,
+      }}
+    >
+      <Pressable
+        style={({ pressed }) => [
+          {
+            opacity: pressed ? 0.85 : 1,
+            backgroundColor: buttonBg,
+            borderWidth: 1,
+            borderColor: borderColor,
+            flex: 1,
+            justifyContent: 'center',
+            alignItems: 'center',
+            borderRadius: 4,
+          },
+        ]}
+        onPress={() => {
+          if (!notesArray.length) return
+          Alert.alert(
+            'Clear notes?',
+            '',
+            [
+              {
+                text: 'Cancel',
+                style: 'cancel',
+              },
+              {
+                text: 'Yes',
+                style: 'default',
+                onPress: () => dispatch(clearNotes()),
+              },
+            ],
+            {
+              cancelable: true,
+            },
+          )
+        }}
+        onTouchStart={Keyboard.dismiss}
+      >
+        <MaterialCommunityIcons
+          name='trash-can-outline'
+          size={32}
+          color={borderColor}
+        />
+      </Pressable>
+      <TextInput
+        style={{
+          borderColor: borderColor,
+          color: textColor,
+          flex: 7,
+          borderRadius: 4,
+          fontSize: 18,
+          backgroundColor: buttonBg,
+          textAlign: 'center',
+          borderWidth: 1,
+          padding: 12,
+        }}
+        onChangeText={onChangeText}
+        placeholder='Add'
+        placeholderTextColor={textColor}
+        value={text}
+        onSubmitEditing={({ nativeEvent: { text, eventCount, target } }) => {
+          if (!text.trim()) return // Prevent adding empty notes
+          onChangeText('') // Clear the input after submission
+          dispatch(addNote(text))
+        }}
+      />
+    </View>
+  )
+}

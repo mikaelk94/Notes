@@ -5,10 +5,10 @@ import {
   StyleSheet,
   useColorScheme,
 } from 'react-native'
-import NotesScreen from './src/components/NotesScreen'
+import NotesScreen from './src/features/notes/NotesScreen'
 import { useState } from 'react'
 import { NavigationBar } from 'expo-navigation-bar'
-import { FloatingActionButton } from './src/components/FAB'
+import { FloatingActionButton } from './src/features/notes/FAB'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { Provider } from 'react-redux'
 import { store } from './src/store'

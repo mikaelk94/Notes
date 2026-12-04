@@ -1,23 +1,17 @@
 import React, { useContext } from 'react'
-import { Pressable, StyleSheet, ViewStyle } from 'react-native'
+import { Pressable, StyleSheet } from 'react-native'
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons'
-import { ThemeContext } from '../ThemeContext'
+import { ThemeContext } from '../../ThemeContext'
 
-interface FabProps {
-  onPress: () => void
-  style?: ViewStyle
-}
-
-export function FloatingActionButton({ onPress, style }: FabProps) {
+export function FloatingActionButton(props: { onPress: () => void }) {
   const { theme, buttonBg, textColor } = useContext(ThemeContext)
 
   return (
     <Pressable
-      onPress={onPress}
+      onPress={props.onPress}
       style={({ pressed }) => [
         styles.fab,
         pressed && styles.pressed,
-        style,
         { backgroundColor: theme === 'light' ? '#9b9ca1' : buttonBg },
       ]}
       accessibilityRole='button'

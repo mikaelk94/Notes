@@ -1,6 +1,6 @@
 import { FlatList } from 'react-native'
 import Note from './Note'
-import { useAppSelector } from '../store'
+import { useAppSelector } from '../../store'
 import { useEffect } from 'react'
 
 export default function NotesList(props: {
