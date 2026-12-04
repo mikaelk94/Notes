@@ -84,7 +84,11 @@ export default function NotesScreen() {
           justifyContent,
         }}
       >
-        <View>
+        <View
+          style={{
+            marginBottom: justifyContentRef.current === 'center' ? 40 : 0,
+          }}
+        >
           {notesArray.length ? (
             <DragBar
               onLongPress={onLongPress}
@@ -93,13 +97,7 @@ export default function NotesScreen() {
               justifyContentRef={justifyContentRef}
             />
           ) : null}
-          <View
-            style={{
-              marginBottom: justifyContentRef.current === 'center' ? 40 : 0,
-            }}
-          >
-            <NotesList />
-          </View>
+          <NotesList />
         </View>
       </View>
       <BottomBar />

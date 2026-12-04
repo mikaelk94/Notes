@@ -37,27 +37,15 @@ export const notesSlice = createSlice({
         note.isChecked = !note.isChecked
       }
     },
-    removeNote: (state) => {
-      state.notesArray.pop()
+    removeNotes: (state) => {
+      state.notesArray = state.notesArray.filter((note) => !note.isChecked)
     },
-    removeSelectedNotes: (state, action: PayloadAction<string[]>) => {
-      state.notesArray = state.notesArray.filter(
-        (note) => !action.payload.includes(note.id),
-      )
-    },
-    clearNotes: () => initialState,
   },
   selectors: {},
 })
 
 // Export the generated action creators for use in components
-export const {
-  addNote,
-  checkNote,
-  removeNote,
-  removeSelectedNotes,
-  clearNotes,
-} = notesSlice.actions
+export const { addNote, checkNote, removeNotes } = notesSlice.actions
 
 // Export the slice reducer for use in the store configuration
 export default notesSlice.reducer

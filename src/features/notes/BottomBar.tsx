@@ -3,7 +3,7 @@ import { Alert, Keyboard, Pressable, TextInput, View } from 'react-native'
 import { useAppDispatch, useAppSelector } from '../../store'
 import { useContext, useState } from 'react'
 import { ThemeContext } from '../../ThemeContext'
-import { addNote, clearNotes } from './notesSlice'
+import { addNote, removeNotes } from './notesSlice'
 
 export default function BottomBar() {
   const { borderColor, textColor, buttonBg } = useContext(ThemeContext)
@@ -38,8 +38,13 @@ export default function BottomBar() {
         ]}
         onPress={() => {
           if (!notesArray.length) return
+          const checkedNotes = notesArray.filter((note) => note.isChecked)
+
           Alert.alert(
-            'Clear notes?',
+            checkedNotes.length === notesArray.length ||
+              checkedNotes.length === 0
+              ? 'Clear all notes?'
+              : 'Clear selected notes?',
             '',
             [
               {
@@ -49,7 +54,7 @@ export default function BottomBar() {
               {
                 text: 'Yes',
                 style: 'default',
-                onPress: () => dispatch(clearNotes()),
+                onPress: () => dispatch(removeNotes()),
               },
             ],
             {

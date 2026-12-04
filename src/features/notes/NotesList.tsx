@@ -12,7 +12,10 @@ export default function NotesList(props: {
   const { notesArray } = useAppSelector((state) => state.notes)
 
   useEffect(() => {
-    console.log('Notes state changed: ', JSON.stringify(notesArray, null, 2))
+    console.log(
+      'notesArray state changed: ',
+      JSON.stringify(notesArray, null, 2),
+    )
   }, [notesArray])
 
   return (
