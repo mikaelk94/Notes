@@ -4,7 +4,7 @@ import NoteList from './NoteList'
 import { useAppSelector } from '../../store'
 import BottomBar from './BottomBar'
 import DragBar from './DragBar'
-import { usePanResponder } from './helpers'
+import { useMutablePosition } from '../../hooks/useMutablePosition'
 
 export default function NoteScreen() {
   const [isPositioning, setIsPositioning] = useState(false)
@@ -14,7 +14,7 @@ export default function NoteScreen() {
     positioningEnabledRef,
     containerHeightRef,
     noteListPosition,
-  } = usePanResponder(setIsPositioning)
+  } = useMutablePosition(setIsPositioning)
 
   const onLongPress = () => {
     positioningEnabledRef.current = true

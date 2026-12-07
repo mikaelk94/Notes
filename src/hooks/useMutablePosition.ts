@@ -7,7 +7,12 @@ export const noteListPositionOptions = [
   'flex-end',
 ] as const
 
-export function usePanResponder(
+/**
+ *
+ * @param setIsPositioning
+ * @returns Functionality to handle drag and drop positioning of the note list. It returns a panResponder, refs for positioning state, container height, and the current note list position.
+ */
+export function useMutablePosition(
   setIsPositioning: React.Dispatch<React.SetStateAction<boolean>>,
 ): {
   panResponder: ReturnType<typeof PanResponder.create> | null
