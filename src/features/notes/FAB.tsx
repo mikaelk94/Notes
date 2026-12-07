@@ -28,10 +28,6 @@ export function FloatingActionButton(props: { onPress: () => void }) {
 
 const styles = StyleSheet.create({
   fab: {
-    /* position: 'absolute',
-    zIndex: 1,
-    top: 50,
-    right: 15, */
     width: 56,
     height: 56,
     borderRadius: 28,

@@ -3,7 +3,7 @@ import { useContext } from 'react'
 import { Pressable, StyleSheet, Text } from 'react-native'
 import { ThemeContext } from '../../ThemeContext'
 import { useAppDispatch } from '../../store'
-import { checkNote } from './notesSlice'
+import { checkNote } from './noteSlice'
 
 export default function Note(props: {
   id: string

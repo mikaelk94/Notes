@@ -3,20 +3,17 @@ import Note from './Note'
 import { useAppSelector } from '../../store'
 import { useEffect } from 'react'
 
-export default function NotesList(props: {
+export default function NoteList(props: {
   onLongPress?: () => void
   onTouchEnd?: () => void
 }) {
   const { onLongPress, onTouchEnd } = props
 
-  const { notesArray } = useAppSelector((state) => state.notes)
+  const { noteArray } = useAppSelector((state) => state.notes)
 
   useEffect(() => {
-    console.log(
-      'notesArray state changed: ',
-      JSON.stringify(notesArray, null, 2),
-    )
-  }, [notesArray])
+    console.log('noteArray state changed: ', JSON.stringify(noteArray, null, 2))
+  }, [noteArray])
 
   return (
     <FlatList
@@ -27,7 +24,7 @@ export default function NotesList(props: {
         gap: 8,
         marginBottom: 12,
       }}
-      data={notesArray?.map((note) => note)}
+      data={noteArray?.map((note) => note)}
       renderItem={({ item, index }) => (
         <Note
           id={item.id}

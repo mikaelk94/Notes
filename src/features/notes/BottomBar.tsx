@@ -3,7 +3,7 @@ import { Alert, Keyboard, Pressable, TextInput, View } from 'react-native'
 import { useAppDispatch, useAppSelector } from '../../store'
 import { useContext, useState } from 'react'
 import { ThemeContext } from '../../ThemeContext'
-import { addNote, removeNotes } from './notesSlice'
+import { addNote, removeNotes } from './noteSlice'
 
 export default function BottomBar() {
   const { borderColor, textColor, buttonBg } = useContext(ThemeContext)
@@ -12,7 +12,7 @@ export default function BottomBar() {
 
   const dispatch = useAppDispatch()
 
-  const { notesArray } = useAppSelector((state) => state.notes)
+  const { noteArray } = useAppSelector((state) => state.notes)
 
   return (
     <View
@@ -37,11 +37,11 @@ export default function BottomBar() {
           },
         ]}
         onPress={() => {
-          if (!notesArray.length) return
-          const checkedNotes = notesArray.filter((note) => note.isChecked)
+          if (!noteArray.length) return
+          const checkedNotes = noteArray.filter((note) => note.isChecked)
 
           Alert.alert(
-            checkedNotes.length === notesArray.length ||
+            checkedNotes.length === noteArray.length ||
               checkedNotes.length === 0
               ? 'Clear all notes?'
               : 'Clear selected notes?',
@@ -54,7 +54,10 @@ export default function BottomBar() {
               {
                 text: 'Yes',
                 style: 'default',
-                onPress: () => dispatch(removeNotes()),
+                onPress: () =>
+                  dispatch(
+                    removeNotes({ removeAll: checkedNotes.length === 0 }),
+                  ),
               },
             ],
             {
@@ -86,9 +89,9 @@ export default function BottomBar() {
         placeholder='Add'
         placeholderTextColor={textColor}
         value={text}
-        onSubmitEditing={({ nativeEvent: { text, eventCount, target } }) => {
+        onSubmitEditing={({ nativeEvent: { text } }) => {
           if (!text.trim()) return // Prevent adding empty notes
-          onChangeText('') // Clear the input after submission
+          onChangeText('')
           dispatch(addNote(text))
         }}
       />

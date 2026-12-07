@@ -7,7 +7,7 @@ export default function DragBar(props: {
   onLongPress: () => void
   onTouchEnd: () => void
   isPositioning: boolean
-  justifyContentRef: React.RefObject<'flex-start' | 'center' | 'flex-end'>
+  arrowIcon: 'arrow-down-thin' | 'arrow-up-thin' | 'swap-vertical'
 }) {
   const { borderColor } = useContext(ThemeContext)
 
@@ -30,13 +30,7 @@ export default function DragBar(props: {
         {props.isPositioning && (
           <>
             <MaterialCommunityIcons
-              name={
-                props.justifyContentRef.current === 'flex-start'
-                  ? 'arrow-down-thin'
-                  : props.justifyContentRef.current === 'flex-end'
-                    ? 'arrow-up-thin'
-                    : 'swap-vertical'
-              }
+              name={props.arrowIcon}
               size={32}
               color={borderColor}
               style={{

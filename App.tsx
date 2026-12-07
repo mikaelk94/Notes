@@ -5,7 +5,7 @@ import {
   StyleSheet,
   useColorScheme,
 } from 'react-native'
-import NotesScreen from './src/features/notes/NotesScreen'
+import NoteScreen from './src/features/notes/NoteScreen'
 import { useState } from 'react'
 import { NavigationBar } from 'expo-navigation-bar'
 import { FloatingActionButton } from './src/features/notes/FAB'
@@ -48,7 +48,7 @@ export default function App() {
                 setLocalScheme(localScheme === 'light' ? 'dark' : 'light')
               }
             />
-            <NotesScreen />
+            <NoteScreen />
           </KeyboardAvoidingView>
         </SafeAreaView>
       </ThemeContext.Provider>

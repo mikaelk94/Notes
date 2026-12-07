@@ -1,6 +1,6 @@
 import type { Action, ThunkAction } from '@reduxjs/toolkit'
 import { configureStore } from '@reduxjs/toolkit'
-import notesReducer from './features/notes/notesSlice'
+import notesReducer from './features/notes/noteSlice'
 import { useDispatch, useSelector } from 'react-redux'
 import { rememberReducer, rememberEnhancer } from 'redux-remember'
 import AsyncStorage from '@react-native-async-storage/async-storage'
