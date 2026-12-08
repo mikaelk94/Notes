@@ -1,7 +1,6 @@
 import { FlatList } from 'react-native'
 import Note from './Note'
 import { useAppSelector } from '../../store'
-import { useEffect } from 'react'
 
 export default function NoteList(props: {
   onLongPress?: () => void
@@ -10,10 +9,6 @@ export default function NoteList(props: {
   const { onLongPress, onTouchEnd } = props
 
   const { noteArray } = useAppSelector((state) => state.notes)
-
-  useEffect(() => {
-    console.log('noteArray state changed: ', JSON.stringify(noteArray, null, 2))
-  }, [noteArray])
 
   return (
     <FlatList

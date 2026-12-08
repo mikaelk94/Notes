@@ -5,5 +5,6 @@ export const ThemeContext = createContext({
   themeContainerBg: '#27374D',
   buttonBg: '#526D82',
   borderColor: '#3b3b3b',
+  noteBorderColor: '#3b3b3b',
   textColor: '#ffffff',
 })

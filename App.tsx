@@ -18,28 +18,30 @@ export default function App() {
   const colorScheme = useColorScheme()
   const [localScheme, setLocalScheme] = useState(colorScheme ?? 'dark')
 
-  const themeContainerBg = localScheme === 'light' ? '#e9e9e9' : '#222222'
-  const buttonBg = localScheme === 'light' ? '#fff' : '#343434'
-  const borderColor = localScheme === 'light' ? '#5f5f63' : '#b1b1b1'
-  const textColor = localScheme === 'light' ? '#000' : '#e9e9e9'
-
-  console.log('Current color scheme:', localScheme) // Log the current color scheme
+  const themeObject = {
+    theme: localScheme,
+    themeContainerBg: localScheme === 'light' ? '#e9e9e9' : '#222222',
+    buttonBg: localScheme === 'light' ? '#fff' : '#343434',
+    borderColor: localScheme === 'light' ? '#5f5f63' : '#b1b1b1',
+    noteBorderColor: localScheme === 'light' ? '#b3b3b3' : '#b1b1b1',
+    textColor: localScheme === 'light' ? '#000' : '#e9e9e9',
+  }
 
   return (
     <Provider store={store}>
-      <ThemeContext.Provider
-        value={{
-          theme: localScheme,
-          themeContainerBg: themeContainerBg,
-          buttonBg: buttonBg,
-          borderColor: borderColor,
-          textColor: textColor,
-        }}
-      >
-        <SafeAreaView style={{ flex: 1, backgroundColor: themeContainerBg }}>
+      <ThemeContext.Provider value={{ ...themeObject }}>
+        <SafeAreaView
+          style={{
+            flex: 1,
+            backgroundColor: themeObject.themeContainerBg,
+          }}
+        >
           <KeyboardAvoidingView
             behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-            style={[styles.container, { backgroundColor: themeContainerBg }]}
+            style={[
+              styles.container,
+              { backgroundColor: themeObject.themeContainerBg },
+            ]}
           >
             <StatusBar style={localScheme === 'light' ? 'dark' : 'light'} />
             <NavigationBar style={localScheme === 'light' ? 'dark' : 'light'} />
