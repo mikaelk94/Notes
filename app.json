@@ -40,13 +40,19 @@
             "backgroundColor": "#222222"
           }
         }
+      ],
+      "expo-status-bar",
+      [
+        "expo-localization",
+        {
+          "supportedLocales": ["en", "fi"]
+        }
       ]
     ],
     "extra": {
       "eas": {
         "projectId": "8fe1e8b5-f32c-4fcc-8215-5f9585aab448"
       }
-    },
-    "owner": "maikelpro"
+    }
   }
 }

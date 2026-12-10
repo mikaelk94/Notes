@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
     height: 56,
     borderRadius: 28,
     alignSelf: 'flex-end',
-    marginRight: 5,
+    marginRight: 7,
     marginTop: 10,
     justifyContent: 'center',
     alignItems: 'center',

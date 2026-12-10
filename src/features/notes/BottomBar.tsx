@@ -3,10 +3,12 @@ import { Alert, Keyboard, Pressable, TextInput, View } from 'react-native'
 import { useAppDispatch, useAppSelector } from '../../store'
 import { useContext, useState } from 'react'
 import { ThemeContext } from '../../ThemeContext'
+import { useTranslations } from '../../localization'
 import { addNote, removeNotes } from './noteSlice'
 
 export default function BottomBar() {
   const { borderColor, textColor, buttonBg } = useContext(ThemeContext)
+  const t = useTranslations()
 
   const [text, onChangeText] = useState('')
 
@@ -43,16 +45,16 @@ export default function BottomBar() {
           Alert.alert(
             checkedNotes.length === noteArray.length ||
               checkedNotes.length === 0
-              ? 'Clear all notes?'
-              : 'Clear selected notes?',
+              ? t.clearAllNotes
+              : t.clearSelectedNotes,
             '',
             [
               {
-                text: 'Cancel',
+                text: t.cancel,
                 style: 'cancel',
               },
               {
-                text: 'Yes',
+                text: t.confirm,
                 style: 'default',
                 onPress: () =>
                   dispatch(
@@ -86,7 +88,7 @@ export default function BottomBar() {
           padding: 12,
         }}
         onChangeText={onChangeText}
-        placeholder='Add'
+        placeholder={t.addPlaceholder}
         placeholderTextColor={textColor}
         value={text}
         onSubmitEditing={({ nativeEvent: { text } }) => {
