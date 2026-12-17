@@ -6,26 +6,74 @@ import {
   useColorScheme,
 } from 'react-native'
 import NoteScreen from './src/features/notes/NoteScreen'
-import { useState } from 'react'
 import { NavigationBar } from 'expo-navigation-bar'
 import { FloatingActionButton } from './src/features/notes/FAB'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { Provider } from 'react-redux'
-import { store } from './src/store'
+import { store, useAppDispatch, useAppSelector } from './src/store'
 import { ThemeContext } from './src/ThemeContext'
+import { toggleTheme } from './src/themeSlice'
 
 export default function App() {
+  return (
+    <Provider store={store}>
+      <AppContent />
+    </Provider>
+  )
+}
+
+function AppContent() {
   const colorScheme = useColorScheme()
-  const [localScheme, setLocalScheme] = useState(colorScheme ?? 'dark')
+  const dispatch = useAppDispatch()
+  const { theme } = useAppSelector((state) => state.theme)
+
+  const localScheme = theme ?? colorScheme ?? 'dark'
 
   const themeObject = {
-    theme: localScheme,
-    themeContainerBg: localScheme === 'light' ? '#e9e9e9' : '#222222',
-    buttonBg: localScheme === 'light' ? '#fff' : '#343434',
-    borderColor: localScheme === 'light' ? '#5f5f63' : '#b1b1b1',
-    noteBorderColor: localScheme === 'light' ? '#b3b3b3' : '#b1b1b1',
-    textColor: localScheme === 'light' ? '#000' : '#e9e9e9',
+    themeContainerBg:
+      theme === ''
+        ? colorScheme === 'light'
+          ? '#e9e9e9'
+          : '#222222'
+        : theme === 'light'
+          ? '#e9e9e9'
+          : '#222222',
+    buttonBg:
+      theme === ''
+        ? colorScheme === 'light'
+          ? '#fff'
+          : '#343434'
+        : theme === 'light'
+          ? '#fff'
+          : '#343434',
+    borderColor:
+      theme === ''
+        ? colorScheme === 'light'
+          ? '#5f5f63'
+          : '#b1b1b1'
+        : theme === 'light'
+          ? '#5f5f63'
+          : '#b1b1b1',
+    noteBorderColor:
+      theme === ''
+        ? colorScheme === 'light'
+          ? '#b3b3b3'
+          : '#b1b1b1'
+        : theme === 'light'
+          ? '#b3b3b3'
+          : '#b1b1b1',
+    textColor:
+      theme === ''
+        ? colorScheme === 'light'
+          ? '#000'
+          : '#e9e9e9'
+        : theme === 'light'
+          ? '#000'
+          : '#e9e9e9',
   }
+
+  // Keep the rest of the current App implementation here,
+  // but remove its outer <Provider>.
 
   return (
     <Provider store={store}>
@@ -46,9 +94,9 @@ export default function App() {
             <StatusBar style={localScheme === 'light' ? 'dark' : 'light'} />
             <NavigationBar style={localScheme === 'light' ? 'dark' : 'light'} />
             <FloatingActionButton
-              onPress={() =>
-                setLocalScheme(localScheme === 'light' ? 'dark' : 'light')
-              }
+              onPress={() => {
+                dispatch(toggleTheme())
+              }}
             />
             <NoteScreen />
           </KeyboardAvoidingView>

@@ -1,17 +1,19 @@
 import type { Action, ThunkAction } from '@reduxjs/toolkit'
 import { configureStore } from '@reduxjs/toolkit'
 import notesReducer from './features/notes/noteSlice'
+import themeReducer from './themeSlice'
 import { useDispatch, useSelector } from 'react-redux'
 import { rememberReducer, rememberEnhancer } from 'redux-remember'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 
 const reducers = {
   notes: notesReducer,
+  theme: themeReducer,
 }
 
 // https://redux-remember.js.org/usage/react-native-usage/
 
-const rememberedKeys = ['notes'] satisfies (keyof typeof reducers)[]
+const rememberedKeys = ['notes', 'theme'] satisfies (keyof typeof reducers)[]
 
 const reducer = rememberReducer(reducers)
 

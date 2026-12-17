@@ -1,10 +1,9 @@
 import { createContext } from 'react'
 
 export const ThemeContext = createContext({
-  theme: 'dark',
-  themeContainerBg: '#27374D',
-  buttonBg: '#526D82',
-  borderColor: '#3b3b3b',
-  noteBorderColor: '#3b3b3b',
-  textColor: '#ffffff',
+  themeContainerBg: '#222222',
+  buttonBg: '#343434',
+  borderColor: '#b1b1b1',
+  noteBorderColor: '#b1b1b1',
+  textColor: '#e9e9e9',
 })

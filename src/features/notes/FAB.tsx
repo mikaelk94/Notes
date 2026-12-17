@@ -2,9 +2,11 @@ import React, { useContext } from 'react'
 import { Pressable, StyleSheet } from 'react-native'
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons'
 import { ThemeContext } from '../../ThemeContext'
+import { useAppSelector } from '../../store'
 
 export function FloatingActionButton(props: { onPress: () => void }) {
-  const { theme, buttonBg, textColor } = useContext(ThemeContext)
+  const { buttonBg, textColor } = useContext(ThemeContext)
+  const { theme } = useAppSelector((state) => state.theme)
 
   return (
     <Pressable
